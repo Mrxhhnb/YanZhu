@@ -1,0 +1,1580 @@
+﻿/* 言筑 YanZhu 全局样式：零外部资源，主题由 CSS 自定义属性驱动 */
+
+/* ============================================================
+   设计 token ·「纸感手作」
+   外壳（登录 / 选场景 / 工坊 / 人格库 / 工作台）统一用 --yz-*；
+   16 套骨架仍由各自的 --pf-* 主题驱动，两套互不覆盖——
+   外壳是装作品的纸匣，作品本身保留 AI 生成的风格。
+   ============================================================ */
+:root {
+  /* 纸与墨（更暖一档：奶油纸 + 焦糖墨） */
+  --yz-paper: #f8f2e7;
+  --yz-paper-deep: #f1e8d8;
+  --yz-card: #fffdf8;
+  --yz-ink: #33291f;
+  --yz-ink-2: #6f6459;
+  --yz-ink-3: #9b8e7f;
+
+  /* 线 */
+  --yz-line: #e8dcc9;
+  --yz-line-strong: #d5c7b2;
+
+  /* 赤陶主色 + 墨青辅色 + 印章红 */
+  --yz-brand: #b0563a;
+  --yz-brand-deep: #93452e;
+  --yz-brand-soft: #faeee3;
+  --yz-pine: #3f5d54;
+  --yz-pine-soft: #e8efe9;
+  --yz-seal: #b3402f;
+
+  /* 字 */
+  --yz-font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --yz-font-body: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* 形（圆角统一放大一档，更软更温馨） */
+  --yz-r-sm: 8px;
+  --yz-r-md: 12px;
+  --yz-r-lg: 18px;
+
+  /* 暖色投影：更柔更散，像午后窗边的光 */
+  --yz-shadow-1: 0 1px 2px rgba(120, 86, 55, 0.05), 0 4px 14px rgba(120, 86, 55, 0.07);
+  --yz-shadow-2: 0 2px 6px rgba(120, 86, 55, 0.06), 0 14px 36px rgba(120, 86, 55, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--yz-paper);
+  color: var(--yz-ink);
+  font-family: var(--yz-font-body);
+  /* 极淡的横向纸纹，肉眼几乎不可见，但大面积底色不再是死平一块 */
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(120, 96, 70, 0.018) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+/* 登录 / 注册页：恢复原有观感（温馨化前的旧 token 值，仅作用于该页） */
+.pf-auth {
+  --yz-paper: #f6f1e8;
+  --yz-paper-deep: #efe7d9;
+  --yz-card: #fffdf8;
+  --yz-ink: #2e2a25;
+  --yz-line: #e6dccc;
+  --yz-brand-soft: #f7e9df;
+  --yz-r-sm: 6px;
+  --yz-r-md: 10px;
+  --yz-r-lg: 16px;
+  --yz-shadow-1: 0 1px 2px rgba(84, 62, 44, 0.05), 0 3px 10px rgba(84, 62, 44, 0.05);
+  --yz-shadow-2: 0 2px 4px rgba(84, 62, 44, 0.06), 0 12px 30px rgba(84, 62, 44, 0.09);
+}
+
+/* 标题用衬线：人格/书信/陪伴的温度主要靠字腔，不靠插画 */
+.pf-home .ant-typography h1,
+.pf-home h1.ant-typography,
+.pf-home h2.ant-typography,
+.pf-home h3.ant-typography,
+.pf-home h4.ant-typography,
+.pf-auth-title,
+.pf-scene-title {
+  font-family: var(--yz-font-serif);
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: var(--yz-brand-soft);
+  color: var(--yz-brand-deep);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.pf-boot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.pf-boot-ph {
+  height: 60px;
+}
+
+/* ---------- 布局与头部 ---------- */
+
+.pf-home {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px 56px;
+}
+
+.pf-page {
+  padding-top: 14px;
+}
+
+/* 公共头部：一道墨线 + 品牌印章，不再是一条几乎看不见的灰线 */
+.pf-app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--yz-line-strong);
+}
+
+.pf-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.pf-brand .ant-typography {
+  font-family: var(--yz-font-serif);
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  color: var(--yz-ink);
+}
+
+.pf-quota {
+  font-size: 12px;
+  color: var(--yz-ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 3px 10px;
+  border: 1px solid var(--yz-line);
+  border-radius: 999px;
+  background: var(--yz-card);
+}
+
+/* 品牌标记做成一方印章：圆角小、带内框，是这套暖色体系的记忆点 */
+.pf-brand-mark {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--yz-brand);
+  color: #fdf6ee;
+  font-family: var(--yz-font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1.5px rgba(253, 246, 238, 0.45);
+}
+
+/* ---------- 登录 / 注册 ---------- */
+
+.pf-auth {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 24px;
+  background: var(--yz-paper);
+  overflow: hidden;
+}
+
+/* 背景里一张旋转的虚线大纸：不抢眼，只交代「这里在搭东西」 */
+.pf-auth::before {
+  content: "";
+  position: absolute;
+  top: -14%;
+  right: -8%;
+  width: 460px;
+  height: 620px;
+  transform: rotate(12deg);
+  border: 1.5px dashed var(--yz-line-strong);
+  border-radius: 22px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.pf-auth-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) 400px;
+  gap: 56px;
+  align-items: center;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.pf-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.pf-auth-brand .pf-brand-mark {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+}
+
+.pf-auth-brand-name {
+  font-family: var(--yz-font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.pf-auth-brand-en {
+  padding-left: 10px;
+  border-left: 1px solid var(--yz-line-strong);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--yz-ink-3);
+}
+
+.pf-auth-headline {
+  margin: 0 0 16px;
+  font-family: var(--yz-font-serif);
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: 0.02em;
+  color: var(--yz-ink);
+}
+
+.pf-auth-lede {
+  max-width: 430px;
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--yz-ink-2);
+}
+
+.pf-auth-points {
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 2.15;
+  color: var(--yz-ink-2);
+}
+
+/* 不用图标库：一枚小方印当作列表记号，和印章品牌同一个语言 */
+.pf-auth-points li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.pf-auth-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.82em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--yz-brand);
+  opacity: 0.75;
+}
+
+.pf-auth-sketch {
+  display: inline-block;
+  padding: 12px 16px 16px;
+  border: 1px solid var(--yz-line);
+  border-radius: var(--yz-r-md);
+  background: var(--yz-card);
+  box-shadow: var(--yz-shadow-1);
+  transform: rotate(-1.1deg);
+}
+
+.pf-sketch-label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--yz-ink-3);
+}
+
+.pf-sketch-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 208px;
+  padding: 12px;
+  border: 1.5px dashed var(--yz-line-strong);
+  border-radius: 8px;
+}
+
+.pf-sketch-line {
+  display: block;
+  height: 7px;
+  border-radius: 3px;
+  background: var(--yz-paper-deep);
+}
+
+.pf-sketch-line.w60 { width: 60%; }
+.pf-sketch-line.w90 { width: 90%; }
+.pf-sketch-line.w75 { width: 75%; }
+
+.pf-sketch-swatches {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.pf-sketch-swatches b {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--yz-brand);
+}
+
+.pf-sketch-swatches b:nth-child(2) { background: var(--yz-pine); }
+.pf-sketch-swatches b:nth-child(3) { background: #d9a441; }
+
+.pf-auth-card {
+  width: 100%;
+  border: 1px solid var(--yz-line);
+  border-radius: var(--yz-r-lg);
+  background: var(--yz-card);
+  box-shadow: var(--yz-shadow-2);
+}
+
+.pf-auth-card .ant-card-body {
+  padding: 26px 26px 22px;
+}
+
+.pf-auth-title {
+  margin-bottom: 4px !important;
+}
+
+.pf-auth-sub {
+  font-size: 12.5px;
+}
+
+/* 演示 / 评审账号：账号密码可见 + 一键填充，评委不必先走注册（注册有 IP 限流） */
+.pf-demo-account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 8px 10px;
+  border: 1px dashed var(--yz-line);
+  border-radius: 10px;
+  background: var(--yz-card);
+}
+
+.pf-demo-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pf-demo-label {
+  font-size: 12px;
+  color: var(--yz-ink-3);
+}
+
+.pf-demo-cred {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.pf-demo-cred code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--yz-brand-soft);
+  color: var(--yz-brand);
+}
+
+.pf-demo-sep {
+  color: #b9bfd0;
+}
+
+@media (max-width: 900px) {
+  .pf-auth-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 420px;
+  }
+
+  /* 手机上品牌区收成一小段，别把表单挤到一屏之外 */
+  .pf-auth-intro {
+    text-align: left;
+  }
+
+  .pf-auth-brand {
+    margin-bottom: 14px;
+  }
+
+  .pf-auth-headline {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .pf-auth-headline br {
+    display: none;
+  }
+
+  .pf-auth-lede {
+    font-size: 13px;
+    margin-bottom: 0;
+  }
+
+  .pf-auth-points,
+  .pf-auth-sketch {
+    display: none;
+  }
+
+  .pf-auth::before {
+    display: none;
+  }
+}
+
+/* 品牌印章色 Tag：纸感外壳里不再用 antd 预设彩色（geekblue 等与暖纸打架） */
+.yz-tag-brand {
+  background: var(--yz-brand-soft);
+  border-color: rgba(176, 86, 58, 0.35);
+  color: var(--yz-brand-deep);
+}
+
+/* ---------- 输入向导 ---------- */
+
+.pf-wizard {
+  border: 1px solid var(--yz-line);
+  border-radius: var(--yz-r-lg);
+  background: var(--yz-card);
+  box-shadow: var(--yz-shadow-1);
+}
+
+.pf-wizard .ant-card-body {
+  padding: 26px 28px;
+}
+
+.pf-steps {
+  margin-bottom: 20px;
+}
+
+.pf-tag-group {
+  margin-bottom: 14px;
+}
+
+.pf-tag-group-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.pf-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 标签是一枚枚小纸签：小圆角、细边、一点厚度，选中时盖上赤陶色 */
+.pf-tag {
+  border: 1px solid var(--yz-line-strong);
+  background: var(--yz-card);
+  color: var(--yz-ink-2);
+  border-radius: 7px;
+  padding: 4px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 1px 0 rgba(84, 62, 44, 0.05);
+}
+
+.pf-tag:hover {
+  border-color: var(--yz-brand);
+  background: var(--yz-brand-soft);
+  color: var(--yz-brand-deep);
+}
+
+.pf-tag-on {
+  background: var(--yz-brand-soft);
+  border-color: var(--yz-brand);
+  color: var(--yz-brand-deep);
+  font-weight: 600;
+}
+
+.pf-tag-sm {
+  font-size: 12px;
+  padding: 1px 10px;
+  cursor: default;
+}
+
+/* 互斥 / 配额已满：置灰而不是消失——标签还在原位，用户能看懂"为什么点不了" */
+.pf-tag-blocked,
+.pf-tag-blocked:hover {
+  border-color: #eaebf2;
+  background: #f6f7fa;
+  color: #b4b8c6;
+  cursor: not-allowed;
+}
+
+.pf-tag-total {
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--yz-ink-3);
+}
+
+.pf-tag-total b {
+  color: var(--yz-brand);
+}
+
+.pf-tag-total-hint {
+  margin-left: 8px;
+  color: #d46b08;
+}
+
+.pf-tag-cap {
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: #f2f3f8;
+  color: #a0a5b5;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-tag-cap-full {
+  background: #fff4e6;
+  color: #d46b08;
+}
+
+/* 反差组合提示：信息级，不是错误级 */
+.pf-tag-tension {
+  margin: -2px 0 14px;
+  padding: 8px 12px;
+  border-left: 3px solid #d9b86a;
+  border-radius: 0 8px 8px 0;
+  background: #fdfbf3;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #8a7550;
+}
+
+.pf-wizard-actions {
+  margin-top: 18px;
+}
+
+/* ---------- 新建/重建弹窗（PersonaBriefModal） ---------- */
+.pf-brief-modal .ant-modal-body {
+  max-height: 72vh;
+  overflow-y: auto;
+}
+
+.pf-brief-hint {
+  margin: 4px 0 12px !important;
+}
+
+.pf-brief-modal .pf-scene-banner {
+  margin-bottom: 12px;
+}
+
+.pf-brief-modal .pf-name-field {
+  margin-top: 16px;
+}
+
+.pf-rebuild-mode {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--yz-line);
+  border-radius: var(--yz-r-sm);
+  background: var(--yz-paper-deep);
+}
+
+.pf-rebuild-mode .ant-radio-wrapper {
+  display: block;
+  line-height: 2;
+}
+
+.pf-brief-summary {
+  margin-bottom: 8px;
+}
+
+.pf-brief-text {
+  margin-top: 8px !important;
+  margin-bottom: 0 !important;
+}
+
+.pf-build-hint {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--yz-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-build-hint-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* ---------- 人格库 ---------- */
+
+/* 卡片是一张贴在纸面上的作品卡：纸色底、暖线描边、轻投影，悬停时轻轻抬起 */
+.pf-persona-card {
+  border: 1px solid var(--yz-line);
+  border-radius: var(--yz-r-md);
+  background: var(--yz-card);
+  box-shadow: var(--yz-shadow-1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+
+.pf-persona-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--yz-line-strong);
+  box-shadow: var(--yz-shadow-2);
+}
+
+/* 封面预览与卡片同圆角、无内边距 */
+.pf-persona-card .ant-card-cover {
+  margin: 0;
+}
+
+.pf-persona-card .ant-card-body {
+  flex: 1;
+  padding: 16px 18px;
+}
+
+/* 操作条：一条细墨线分隔，不再用 antd 默认灰底 */
+.pf-persona-card .ant-card-actions {
+  background: transparent;
+  border-top: 1px solid var(--yz-line);
+}
+
+.pf-persona-card .ant-card-actions > li {
+  border-inline-end: 1px solid var(--yz-line);
+  margin: 5px 0;
+}
+
+.pf-persona-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.pf-persona-sub {
+  font-size: 12.5px;
+  color: var(--yz-ink-2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 人格卡：名字 + 主页面星标；meta 列让名字行与副标行纵向排布 */
+.pf-persona-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pf-persona-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pf-primary-star {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  color: var(--yz-ink-3);
+  transition: color 0.15s;
+}
+
+.pf-primary-star:hover {
+  color: var(--yz-brand);
+}
+
+.pf-primary-star.is-on {
+  color: var(--yz-brand);
+}
+
+/* 站点下拉里的配额展示项（disabled，只读） */
+.pf-quota-menu {
+  font-size: 12.5px;
+  color: var(--yz-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-persona-tags {
+  margin-top: 12px;
+}
+
+.pf-badge-warn {
+  background: #fef6e7;
+  color: #b45309;
+  border-radius: 10px;
+  font-size: 11px;
+  padding: 0 8px;
+}
+
+/* ---------- 建造揭晓 ---------- */
+
+.pf-build {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: pf-fade-in 0.25s ease;
+}
+
+.pf-build-inner {
+  width: min(560px, calc(100vw - 48px));
+  background: var(--pf-surface, #fff);
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 18px 60px rgba(31, 35, 40, 0.14);
+  text-align: center;
+}
+
+.pf-build-label {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--yz-ink-2);
+  margin-bottom: 18px;
+}
+
+.pf-build-stage {
+  margin-bottom: 14px;
+  animation: pf-rise 0.35s ease;
+}
+
+.pf-build-wire {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1.5px dashed var(--yz-line-strong);
+  border-radius: 12px;
+}
+
+.pf-wire {
+  background: var(--yz-paper-deep);
+  border-radius: 6px;
+  animation: pf-pulse 1.1s ease-in-out infinite;
+}
+
+.pf-wire-head {
+  height: 26px;
+  width: 45%;
+}
+
+.pf-wire-body {
+  height: 14px;
+  width: 100%;
+}
+
+.pf-wire-body:last-of-type {
+  width: 72%;
+}
+
+.pf-wire-foot {
+  height: 34px;
+  width: 60%;
+  align-self: flex-end;
+}
+
+.pf-build-swatches {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pf-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(31, 35, 40, 0.15);
+  animation: pf-pop 0.3s ease both;
+}
+
+.pf-swatch:nth-child(2) { animation-delay: 0.08s; }
+.pf-swatch:nth-child(3) { animation-delay: 0.16s; }
+.pf-swatch:nth-child(4) { animation-delay: 0.24s; }
+.pf-swatch:nth-child(5) { animation-delay: 0.32s; }
+
+.pf-build-identity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.pf-build-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.pf-build-note {
+  font-size: 12.5px;
+  color: var(--yz-ink-2);
+  margin-top: 4px;
+}
+
+.pf-build-opening {
+  display: inline-block;
+  max-width: 100%;
+  background: var(--pf-surface, #fff);
+  border: 1px solid var(--yz-line);
+  border-radius: 12px;
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.pf-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: currentColor;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: pf-blink 0.9s steps(2) infinite;
+}
+
+.pf-build-ready {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--pf-primary, #4f46e5);
+}
+
+/* 跳过键固定在视口底部居中，方便随手点击；不随阶段内容增减漂移；描边保证任意 AI 主题底上都看得见 */
+.pf-build-skip {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  background: var(--pf-surface, #fff) !important;
+  color: var(--pf-text, var(--yz-ink)) !important;
+  border: 1px solid var(--yz-line-strong) !important;
+  box-shadow: 0 2px 12px rgba(31, 35, 40, 0.12);
+  padding: 6px 22px;
+}
+
+/* ---------- 聊天页 ---------- */
+
+.pf-chat {
+  background: var(--pf-bg, #f6f7fb);
+  color: var(--pf-text, #1f2328);
+  font-family: var(--pf-font, inherit);
+  border-radius: 14px;
+  /* 固定高度：消息区自己滚，别让聊天框随对话变长把整页顶下去 */
+  height: calc(100vh - 120px);
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(31, 35, 40, 0.06);
+}
+
+.pf-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--pf-surface, #fff);
+  border-bottom: 1px solid rgba(31, 35, 40, 0.07);
+  flex-wrap: wrap;
+}
+
+.pf-chat-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pf-chat-name,
+.pf-chat-name-btn {
+  font-size: 15.5px;
+  color: var(--pf-text, #1f2328);
+}
+
+/* 名字本身是设置入口：点头像旁的名字也能改头像 / 名字 / 补充人格设定 */
+.pf-chat-name-btn {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pf-chat-name-btn:hover {
+  color: var(--pf-primary, var(--yz-brand-deep, #9c3f28));
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.pf-chat-title-text {
+  min-width: 0;
+}
+
+/* 隐藏头像：不画虚线占位，名字放大并顶到原来的头像位置 */
+.pf-chat-title--no-avatar .pf-chat-title-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 40px;
+}
+
+.pf-chat-title--no-avatar .pf-chat-name-btn {
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+
+/* 深色骨架（霓虹 / 星舰 / 终端 / 牌阵等）下头部是深底，
+   antd 的 Typography 与 text 按钮自带近黑色，会糊成一片，这里显式跟随主题 */
+.pf-chat-header .ant-btn-text {
+  color: var(--pf-text, #1f2328);
+}
+
+.pf-chat-header .ant-btn-text:hover {
+  color: var(--pf-primary, #4f46e5);
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.pf-chat-sub {
+  font-size: 12.5px;
+  opacity: 0.72;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pf-avatar {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1;
+  flex: none;
+  user-select: none;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+/* 可编辑态：点头像弹配置浮层。hover 提示 + 右下角小铅笔 */
+.pf-avatar--editable { cursor: pointer; }
+.pf-avatar--editable:hover { box-shadow: 0 0 0 2px rgba(193, 90, 60, 0.5); }
+
+.pf-avatar-edit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  height: 40%;
+  min-width: 14px;
+  min-height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 400;
+  color: #fff;
+  background: var(--yz-seal, #c15a3c);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.pf-avatar--editable:hover .pf-avatar-edit { opacity: 1; }
+
+/* 隐藏头像：任何页面都不画虚线占位；聊天页名字会放大顶到这个位置 */
+.pf-avatar--hidden {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 自定义图片：object-fit cover 撑满圆形 */
+.pf-avatar--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pf-conv-bar {
+  padding: 8px 18px;
+  background: var(--pf-surface, #fff);
+  border-bottom: 1px solid rgba(31, 35, 40, 0.06);
+  overflow-x: auto;
+}
+
+.pf-conv-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.pf-conv-tab {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  max-width: 190px;
+  border-radius: 7px;
+  color: var(--pf-text, var(--yz-ink));
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.pf-conv-tab:hover {
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.pf-conv-tab.is-active {
+  background: var(--pf-surface, #fff);
+  box-shadow: 0 1px 4px rgba(31, 35, 40, 0.14);
+  color: var(--pf-primary, var(--yz-brand-deep, #9c3f28));
+}
+
+.pf-conv-tab-main,
+.pf-conv-tab-close,
+.pf-conv-tab-add {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 5px 6px;
+  line-height: 1;
+}
+
+.pf-conv-tab-main {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-conv-tab-close {
+  font-size: 10px;
+  opacity: 0.45;
+  padding-right: 8px;
+}
+
+.pf-conv-tab:hover .pf-conv-tab-close,
+.pf-conv-tab.is-active .pf-conv-tab-close,
+.pf-conv-tab-close:focus-visible {
+  opacity: 1;
+}
+
+.pf-conv-tab-close:hover {
+  color: var(--yz-seal, #c15a3c);
+}
+
+.pf-conv-tab-add {
+  font-size: 12px;
+  opacity: 0.7;
+  border-radius: 7px;
+}
+
+.pf-conv-tab-add:hover {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.14);
+}
+
+.pf-conv-label {
+  display: inline-block;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.pf-chat-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 0;
+  color: var(--yz-ink-2);
+}
+
+/* ---------- 极简骨架（消息区 + 输入区） ---------- */
+
+.sk-minimal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sk-msgs {
+  flex: 1;
+  /* flex 子项默认 min-height:auto 会撑开父容器，滚动条就永远不出现 */
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(127, 127, 127, 0.45) transparent;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sk-msgs::-webkit-scrollbar { width: 8px; }
+.sk-msgs::-webkit-scrollbar-thumb {
+  background: rgba(127, 127, 127, 0.42);
+  border-radius: 8px;
+}
+.sk-msgs::-webkit-scrollbar-track { background: transparent; }
+
+.sk-row {
+  display: flex;
+}
+
+.sk-row-user {
+  justify-content: flex-end;
+}
+
+.sk-row-assistant {
+  justify-content: flex-start;
+}
+
+.sk-bubble {
+  max-width: min(72%, 560px);
+  padding: 9px 14px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.sk-bubble-user {
+  background: #eef2ff;
+  color: #1f2328;
+  border-bottom-right-radius: 4px;
+}
+
+.sk-bubble-assistant {
+  background: var(--pf-surface, #fff);
+  color: var(--pf-text, #1f2328);
+  border: 1px solid rgba(31, 35, 40, 0.07);
+  border-bottom-left-radius: 4px;
+}
+
+.sk-bubble-pending {
+  opacity: 0.6;
+}
+
+.sk-typing {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 13px 16px;
+}
+
+.sk-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pf-primary, #4f46e5);
+  opacity: 0.55;
+  animation: pf-blink 1s infinite;
+}
+
+.sk-dot:nth-child(2) { animation-delay: 0.18s; }
+.sk-dot:nth-child(3) { animation-delay: 0.36s; }
+
+.sk-error {
+  margin: 0 18px 8px;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.sk-composer {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  padding: 12px 18px 16px;
+  background: var(--pf-surface, #fff);
+  border-top: 1px solid rgba(31, 35, 40, 0.07);
+}
+
+.sk-composer .ant-input {
+  flex: 1;
+}
+
+/* ---------- 主题装饰（纯 CSS，零图片） ---------- */
+
+.pf-deco-petal {
+  background-image: radial-gradient(circle at 12% 18%, rgba(232, 160, 191, 0.16) 0 6px, transparent 7px),
+    radial-gradient(circle at 78% 32%, rgba(232, 160, 191, 0.13) 0 5px, transparent 6px),
+    radial-gradient(circle at 32% 74%, rgba(232, 160, 191, 0.12) 0 7px, transparent 8px),
+    radial-gradient(circle at 88% 82%, rgba(232, 160, 191, 0.15) 0 4px, transparent 5px);
+  background-attachment: local;
+}
+
+.pf-deco-stars {
+  background-image: radial-gradient(circle at 20% 26%, rgba(255, 255, 255, 0.5) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 64% 14%, rgba(255, 255, 255, 0.38) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 84% 58%, rgba(255, 255, 255, 0.42) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 38% 78%, rgba(255, 255, 255, 0.3) 0 1.5px, transparent 2px);
+  background-attachment: local;
+}
+
+.pf-deco-grid {
+  background-image: linear-gradient(rgba(95, 214, 140, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(95, 214, 140, 0.07) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-attachment: local;
+}
+
+.pf-deco-paper {
+  background-image: repeating-linear-gradient(0deg, rgba(31, 35, 40, 0.022) 0 1px, transparent 1px 26px);
+  background-attachment: local;
+}
+
+/* ---------- 动画 ---------- */
+
+@keyframes pf-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pf-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pf-pop {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pf-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes pf-blink {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-build,
+  .pf-build-stage,
+  .pf-swatch,
+  .pf-wire,
+  .pf-caret,
+  .sk-dot,
+  .sk-radio-dot,
+  .sk-radio-eq i,
+  .sk-radio-wave i,
+  .sk-diary-dots i,
+  .sk-term-cursor {
+    animation: none !important;
+  }
+}
+
+/* 窄屏适配 */
+@media (max-width: 640px) {
+  .pf-chat {
+    height: calc(100vh - 96px);
+  }
+  .pf-conv-bar {
+    padding: 8px 12px;
+  }
+  .sk-bubble {
+    max-width: 86%;
+  }
+  /* 头部有 7 个入口，手机上必然换行，收紧内边距让两行别吃掉太多正文高度 */
+  .pf-chat-header {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+}
+
+/* ---------- 角色名输入（向导确认页 / 重新生成弹窗） ---------- */
+
+.pf-name-field {
+  margin: 4px 0 16px;
+}
+
+.pf-name-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.pf-name-hint {
+  font-size: 12px;
+}
+
+/* ---------- 全屏沉浸 ---------- */
+
+/* 进入沉浸态时锁住页面滚动：否则背后的首页还会跟着滚，全屏的错觉立刻破掉 */
+body.pf-immersive {
+  overflow: hidden;
+}
+
+.pf-chat--immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  height: 100vh;
+  min-height: 100vh;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+/* 全屏的是 documentElement（见 ChatView 注释：避免 antd 弹层落在全屏范围外），
+   视口占满由上面的 fixed inset 负责；这里只兜住整页全屏时的底色，别透出白边 */
+html:fullscreen {
+  background: #0d0f13;
+}
+
+.pf-chat--immersive .pf-chat-header {
+  padding: 14px 22px;
+  border-bottom-color: rgba(127, 127, 127, 0.16);
+}
+
+.pf-chat--immersive .pf-conv-bar {
+  padding: 8px 22px;
+}
+
+/* ---------- 消息级操作：复制 / 重新生成 ---------- */
+/* 由 MessageActions 按 data-role 顺序注入，16 套骨架共用一套外壳样式，不碰骨架视觉。 */
+.pf-msg-anchor {
+  position: relative;
+}
+
+.pf-msg-actions {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 6;
+  display: inline-flex;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+[data-role]:hover > .pf-msg-actions,
+.pf-msg-actions:hover,
+.pf-msg-actions:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pf-msg-action-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(24, 26, 30, 0.78);
+  color: #f6f2e9;
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 3px 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.pf-msg-action-btn:hover {
+  background: rgba(24, 26, 30, 0.94);
+}
+
+/* 触摸设备没有 hover：常显但压低存在感，避免功能完全不可达 */
+@media (hover: none) {
+  .pf-msg-actions {
+    opacity: 0.72;
+    pointer-events: auto;
+  }
+}
+
+/* ---------- 人格库：当前场景 / 已归档 只读回看 ---------- */
+.pf-personas-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.pf-personas-head .ant-typography {
+  margin: 0;
+}
+
+.pf-scope-tabs {
+  background: rgba(127, 127, 127, 0.1);
+}
+
+.pf-arch-badge {
+  font-size: 11px;
+  color: var(--yz-ink-soft, #8a6a58);
+  border: 1px solid rgba(140, 100, 80, 0.28);
+  border-radius: 999px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+
+.pf-arch-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--yz-ink-soft, #8a6a58);
+}
+
+.pf-arch-note {
+  margin-bottom: 12px;
+}
+
+.pf-arch-body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 14px;
+  min-height: 300px;
+}
+
+.pf-arch-convs {
+  border-right: 1px solid rgba(127, 127, 127, 0.18);
+  padding-right: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.pf-arch-col-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--yz-ink-soft, #8a6a58);
+  margin-bottom: 8px;
+}
+
+.pf-arch-conv {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 7px 9px !important;
+  font-size: 13px;
+}
+
+.pf-arch-conv:hover {
+  background: rgba(127, 127, 127, 0.1);
+}
+
+.pf-arch-conv.is-active {
+  background: rgba(156, 63, 40, 0.1);
+  color: var(--yz-brand-deep, #9c3f28);
+}
+
+.pf-arch-msgs {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.pf-arch-msg {
+  margin-bottom: 12px;
+}
+
+.pf-arch-msg-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--yz-ink-soft, #8a6a58);
+}
+
+.pf-arch-msg-role {
+  font-weight: 600;
+}
+
+.pf-arch-msg-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(127, 127, 127, 0.08);
+}
+
+.pf-arch-msg-user .pf-arch-msg-text {
+  background: rgba(156, 63, 40, 0.08);
+}
+
+.pf-arch-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(127, 127, 127, 0.18);
+}
+
+.pf-arch-footer .pf-arch-col-title {
+  margin: 0 6px 0 0;
+}
+
+@media (max-width: 640px) {
+  .pf-arch-body {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-arch-convs {
+    border-right: 0;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+    padding-right: 0;
+    padding-bottom: 8px;
+    max-height: 150px;
+  }
+
+  .pf-arch-msgs {
+    max-height: 320px;
+  }
+}
+

@@ -1,0 +1,269 @@
+/* 开站页：专属网站模式的「空地」落点，纸感手作风格 */
+.pf-start {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: var(--yz-paper, #f7f2e9);
+  background-image: radial-gradient(circle at 1px 1px, var(--yz-line, #e6dccc) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.pf-start-inner {
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  background: var(--yz-card, #fffdf8);
+  border: 1px solid var(--yz-line, #e6dccc);
+  border-radius: 16px;
+  box-shadow: 0 1px 0 rgba(46, 42, 37, 0.04), 0 12px 32px rgba(88, 63, 42, 0.08);
+  padding: 48px 40px;
+}
+
+.pf-start-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.pf-start-brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--yz-ink, #2e2a25);
+  font-family: var(--yz-font-serif, "Songti SC", "STSong", serif);
+}
+
+.pf-start-title {
+  margin-bottom: 8px !important;
+  color: var(--yz-ink, #2e2a25) !important;
+  font-family: var(--yz-font-serif, "Songti SC", "STSong", serif);
+}
+
+.pf-start-lede {
+  margin: 20px 0 28px;
+  color: var(--yz-ink-2, #5f6b7a);
+  line-height: 2;
+}
+
+.pf-start-lede p {
+  margin: 0;
+}
+
+.pf-start-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .pf-start-inner {
+    padding: 36px 22px;
+  }
+}
+
+/* ============ 三步功能卡 + 悬浮预览 ============ */
+.pf-steps3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 26px 0 8px;
+  width: 100%;
+  max-width: 860px;
+}
+
+.pf-step3 {
+  position: relative;
+  text-align: left;
+  padding: 20px 18px 16px;
+  border: 1px solid var(--yz-line, #e8dcc9);
+  border-radius: var(--yz-r-lg, 18px);
+  background: var(--yz-card, #fffdf8);
+  box-shadow: var(--yz-shadow-1);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.pf-step3:hover {
+  transform: translateY(-4px);
+  border-color: var(--yz-brand, #b0563a);
+  box-shadow: var(--yz-shadow-2);
+}
+
+.pf-step3.is-locked {
+  opacity: 0.55;
+}
+
+.pf-step3-no {
+  font-family: var(--yz-font-serif, serif);
+  font-size: 22px;
+  color: var(--yz-brand, #b0563a);
+  margin-bottom: 6px;
+}
+
+.pf-step3-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.pf-step3-desc {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--yz-ink-2, #6f6459);
+}
+
+.pf-step3-go {
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--yz-brand, #b0563a);
+}
+
+/* 悬浮提示：默认隐藏，hover 从卡片上方浮出（下方空间常被视口裁掉） */
+.pf-step3-preview {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%) translateY(8px) scale(0.96);
+  width: 250px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 60;
+}
+
+.pf-step3:hover .pf-step3-preview,
+.pf-step3:focus-within .pf-step3-preview {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* 预览缩略：迷你页面示意（纯 CSS 线框） */
+.spv-page {
+  background: var(--yz-card, #fffdf8);
+  border: 1px solid var(--yz-line, #e8dcc9);
+  border-radius: 12px;
+  box-shadow: var(--yz-shadow-2);
+  padding: 12px 14px;
+  font-size: 11px;
+  color: var(--yz-ink-2, #6f6459);
+}
+
+.spv-head {
+  font-weight: 600;
+  color: var(--yz-ink, #33291f);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--yz-line, #e8dcc9);
+}
+
+.spv-grid5 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.spv-cell {
+  padding: 7px 8px;
+  border: 1px solid var(--yz-line, #e8dcc9);
+  border-radius: 8px;
+  text-align: center;
+  background: var(--yz-paper, #f8f2e7);
+  font-size: 10.5px;
+}
+
+.spv-grid5 .spv-cell:first-child {
+  border-color: var(--yz-brand, #b0563a);
+  color: var(--yz-brand, #b0563a);
+  background: var(--yz-brand-soft, #faeee3);
+}
+
+.spv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.spv-chips span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--yz-line, #e8dcc9);
+  font-size: 10.5px;
+}
+
+.spv-chips span.is-on {
+  border-color: var(--yz-brand, #b0563a);
+  color: var(--yz-brand, #b0563a);
+  background: var(--yz-brand-soft, #faeee3);
+}
+
+.spv-input {
+  padding: 8px 10px;
+  border: 1px dashed var(--yz-line-strong, #d5c7b2);
+  border-radius: 8px;
+  color: var(--yz-ink-3, #9b8e7f);
+  margin-bottom: 8px;
+}
+
+.spv-btn {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--yz-brand, #b0563a);
+  color: #fff8f0;
+  font-size: 10.5px;
+}
+
+.spv-steps {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.spv-steps span {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--yz-line, #e8dcc9);
+  font-size: 10px;
+  color: var(--yz-ink-3, #9b8e7f);
+}
+
+.spv-steps span.is-on {
+  border-color: var(--yz-pine, #3f5d54);
+  color: var(--yz-pine, #3f5d54);
+  background: var(--yz-pine-soft, #e8efe9);
+}
+
+.spv-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--yz-paper-deep, #f1e8d8);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.spv-progress i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--yz-brand, #b0563a);
+}
+
+.spv-foot {
+  font-size: 10px;
+  color: var(--yz-ink-3, #9b8e7f);
+}
+
+@media (max-width: 760px) {
+  .pf-steps3 {
+    grid-template-columns: 1fr;
+  }
+}

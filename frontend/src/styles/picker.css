@@ -1,0 +1,370 @@
+/* 「挑选你的聊天搭子」贴纸选择器：清新校园感、可爱贴纸 UI、轻量插画风格。
+   保留 .pf-skeleton-chip / .pf-theme-chip（人格库卡片在用）。 */
+
+/* ===== 弹窗外壳：柔和奶油→浅粉→薄荷→天空蓝→淡紫 渐变 ===== */
+.sp-modal .ant-modal-content {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #fffaf3 0%, #ffeff5 26%, #e9faf2 52%, #edf4ff 76%, #f4efff 100%);
+  box-shadow: 0 18px 60px rgba(120, 90, 110, 0.18);
+}
+
+.sp-modal .ant-modal-header,
+.sp-modal .ant-modal-body { padding: 0; }
+
+.sp-page { display: flex; flex-direction: column; max-height: 86vh; }
+
+/* ===== 顶部校园感导航条 ===== */
+.sp-hero {
+  position: relative;
+  padding: 20px 24px 14px;
+  background:
+    radial-gradient(120px 60px at 88% 0%, rgba(255, 214, 232, 0.55), transparent 70%),
+    radial-gradient(140px 70px at 70% 100%, rgba(194, 240, 222, 0.5), transparent 70%),
+    linear-gradient(180deg, #fffdf8, #fff7fa);
+  border-bottom: 2px dashed rgba(150, 130, 170, 0.25);
+}
+
+.sp-hero-text { position: relative; z-index: 1; }
+
+.sp-title {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: linear-gradient(90deg, #f4708f, #8a7bf0 55%, #43b8a5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sp-subtitle {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: #6f6a80;
+}
+
+.sp-note {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  font-size: 11.5px;
+  color: #8a7f9c;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px dashed rgba(150, 130, 170, 0.4);
+  border-radius: 999px;
+  transform: rotate(-1deg);
+}
+
+/* 手绘涂鸦 + 贴纸装饰 */
+.sp-doodle {
+  position: absolute;
+  font-size: 18px;
+  opacity: 0.5;
+  user-select: none;
+}
+.sp-doodle-1 { top: 14px; right: 120px; color: #f4a2bd; transform: rotate(12deg); }
+.sp-doodle-2 { top: 44px; right: 88px; color: #7cc5b9; font-size: 15px; transform: rotate(-14deg); }
+.sp-doodle-3 { bottom: 12px; right: 140px; color: #9db8ff; font-size: 16px; transform: rotate(8deg); }
+
+.sp-sticker {
+  position: absolute;
+  font-size: 22px;
+  user-select: none;
+  filter: drop-shadow(0 3px 5px rgba(120, 90, 110, 0.2));
+  animation: sp-float 3.6s ease-in-out infinite;
+}
+.sp-sticker-book { top: 14px; right: 52px; }
+.sp-sticker-star { bottom: 14px; right: 20px; animation-delay: 1.2s; }
+
+@keyframes sp-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-5px) rotate(5deg); }
+}
+
+.sp-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 14px;
+  color: #8a7f9c;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(150, 130, 170, 0.35);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 2;
+}
+.sp-close:hover {
+  color: #f4708f;
+  border-color: #f4a2bd;
+  transform: rotate(90deg) scale(1.08);
+}
+
+/* ===== 中部：分类卡片墙 ===== */
+.sp-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 24px 18px;
+  scrollbar-width: thin;
+}
+
+.sp-load-error {
+  padding: 30px;
+  text-align: center;
+  font-size: 13px;
+  color: #9a8fa8;
+}
+
+.sp-group { margin-bottom: 18px; }
+.sp-group:last-child { margin-bottom: 4px; }
+
+.sp-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sp-group-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  font-size: 19px;
+  background: #fff;
+  border: 2.5px solid var(--sp-c, #f4a2bd);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--sp-c, #f4a2bd);
+  transform: rotate(-3deg);
+}
+
+.sp-group-text b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #4a4460;
+}
+.sp-group-text p {
+  margin: 1px 0 0;
+  font-size: 12px;
+  color: #9a92ac;
+}
+
+.sp-group-line {
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--sp-c, #f4a2bd) 0 8px, transparent 8px 14px);
+  opacity: 0.35;
+  border-radius: 2px;
+}
+
+/* ===== 卡片：圆角大卡 + 贴纸边框 + 淡入 + hover 浮起 ===== */
+.sp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.sp-card {
+  position: relative;
+  padding: 10px 12px 12px;
+  text-align: left;
+  font: inherit;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2.5px solid rgba(200, 190, 215, 0.35);
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(130, 100, 140, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  animation: sp-card-in 0.45s ease both;
+}
+
+@keyframes sp-card-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sp-card:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+  border-color: var(--sp-c, #f4a2bd);
+  box-shadow: 0 10px 22px rgba(130, 100, 140, 0.16);
+}
+.sp-card:active { transform: translateY(-1px) scale(0.985); }
+
+/* 选中：彩色描边 + 轻微放大 + 贴纸角标 */
+.sp-card.is-sel {
+  border-color: var(--sp-c, #f4a2bd);
+  box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--sp-c, #f4a2bd) 28%, transparent), 0 10px 22px rgba(130, 100, 140, 0.16);
+  transform: scale(1.03);
+  background: #fff;
+}
+.sp-card.is-sel:hover { transform: scale(1.03) translateY(-3px); }
+
+.sp-card.is-cur { background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--sp-c, #f4a2bd) 8%, #fff)); }
+
+.sp-badge {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  padding: 3px 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--sp-c, #f4a2bd);
+  border-radius: 999px;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--sp-c, #f4a2bd) 45%, transparent);
+  transform: rotate(3deg);
+  z-index: 1;
+}
+.sp-badge.is-pick { background: #fff; color: var(--sp-c, #f4a2bd); border: 2px solid var(--sp-c, #f4a2bd); }
+
+.sp-thumb {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(200, 190, 215, 0.4);
+  margin-bottom: 8px;
+}
+.sp-thumb > * { display: block; width: 100%; }
+
+.sp-card-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #4a4460;
+}
+
+.sp-card-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: #9a92ac;
+}
+
+/* 卡片角落的小星星涂鸦 */
+.sp-corner {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 11px;
+  color: var(--sp-c, #f4a2bd);
+  opacity: 0.55;
+  user-select: none;
+}
+.sp-card:hover .sp-corner { opacity: 1; transform: rotate(20deg) scale(1.2); }
+.sp-corner { transition: all 0.2s; }
+
+/* ===== 底部轻量操作区 ===== */
+.sp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border-top: 2px dashed rgba(150, 130, 170, 0.25);
+}
+
+.sp-footer-hint {
+  font-size: 12.5px;
+  color: #8a7f9c;
+}
+.sp-footer-hint b { color: #4a4460; }
+
+.sp-go {
+  padding: 9px 22px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #9a92ac;
+  background: #efeaf5;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.sp-go.is-ready {
+  color: #fff;
+  background: linear-gradient(90deg, #f4708f, #a98cf0);
+  box-shadow: 0 5px 14px rgba(196, 110, 160, 0.4);
+}
+.sp-go.is-ready:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 18px rgba(196, 110, 160, 0.5); }
+.sp-go.is-ready:active { transform: scale(0.97); }
+
+/* ===== 手机端：两列网格、字号收紧 ===== */
+@media (max-width: 640px) {
+  .sp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sp-hero { padding: 16px 16px 12px; }
+  .sp-body { padding: 12px 16px 14px; }
+  .sp-footer { padding: 10px 16px 14px; }
+  .sp-title { font-size: 19px; }
+  .sp-doodle, .sp-sticker { display: none; }
+}
+
+/* ===== 人格库卡片里的骨架 chip（原有，保留）===== */
+.pf-skeleton-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--yz-brand);
+  background: none;
+  border: none;
+  border-bottom: 1px dashed rgba(176, 86, 58, 0.45);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.pf-skeleton-chip:hover {
+  color: var(--yz-brand-deep);
+  border-bottom-color: var(--yz-brand-deep);
+}
+
+.pf-skeleton-chip:focus-visible {
+  outline: 2px solid var(--yz-brand);
+  outline-offset: 2px;
+}
+
+.pf-skeleton-chip-dot {
+  font-size: 10px;
+}
+
+/* 骨架 chip 右侧的配色入口：与换骨架同一行，都属于「视觉调整」 */
+.pf-theme-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  padding: 0;
+  font-size: 13px;
+  color: var(--yz-ink-2);
+  background: var(--yz-paper-deep);
+  border: 1px solid var(--yz-line);
+  border-radius: 6px;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.pf-theme-chip:hover {
+  color: var(--yz-brand);
+  background: var(--yz-brand-soft);
+  border-color: var(--yz-brand);
+}
+
+.pf-theme-chip:focus-visible {
+  outline: 2px solid var(--yz-brand);
+  outline-offset: 2px;
+}

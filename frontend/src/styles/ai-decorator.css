@@ -1,0 +1,397 @@
+/* AI 装修师：居中大浮窗里的主区。沿用 --yz-* 平台 token，不跟随骨架主题变色。
+   交互语言参考风格画廊：醒目引导 + 快捷胶囊 + 搜索式输入 + 结果卡带五色色带。 */
+
+.ai-dec-wrap {
+  padding: 4px 0 2px;
+}
+
+/* 引导头：大图标 + 醒目标题 + 说明，解决「用户忽略这一块」 */
+.ai-dec-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 18px;
+  background: linear-gradient(120deg, var(--yz-card), rgba(193, 90, 60, 0.05));
+  border: 1px solid var(--yz-line);
+  border-radius: 10px;
+}
+
+.ai-dec-hero-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--yz-card);
+  background: var(--yz-seal);
+  border-radius: 10px;
+}
+
+.ai-dec-hero-text { min-width: 0; }
+
+.ai-dec-hero-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--yz-ink);
+  margin-bottom: 4px;
+}
+
+.ai-dec-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--yz-card);
+  background: var(--yz-seal);
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.ai-dec-hero-desc {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.75 !important;
+}
+
+.ai-dec-hero-off { align-items: center; }
+
+/* 分区小标题 */
+.ai-dec-block-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--yz-ink);
+  margin-bottom: 10px;
+}
+
+/* 快捷胶囊：参考风格画廊的 chip，放大到浮窗尺度 */
+.ai-dec-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ai-dec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--yz-ink);
+  background: var(--yz-card);
+  border: 1px solid var(--yz-line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.ai-dec-chip .anticon {
+  color: var(--yz-seal);
+  font-size: 12px;
+}
+
+.ai-dec-chip:hover:not(:disabled) {
+  color: var(--yz-brand);
+  border-color: var(--yz-brand);
+  transform: translateY(-1px);
+}
+
+.ai-dec-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 搜索式输入行：加高加大 */
+.ai-dec-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.ai-dec-input-row .ant-input,
+.ai-dec-input-row .ant-input-group-wrapper {
+  font-family: inherit;
+}
+
+.ai-dec-input-row .ant-input {
+  font-size: 14px;
+  padding: 10px 14px;
+  background: var(--yz-card);
+  border-color: var(--yz-line);
+  color: var(--yz-ink);
+}
+
+.ai-dec-input-row .ant-input::placeholder {
+  color: var(--yz-ink-3);
+}
+
+.ai-dec-input-row .ant-btn-primary {
+  flex: none;
+  height: 46px;
+  min-width: 52px;
+  font-size: 16px;
+  background: var(--yz-seal);
+  border-color: var(--yz-seal);
+}
+
+.ai-dec-input-row .ant-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+/* AI 思考过程：等待接口时逐条点亮真实 pipeline 步骤，让"在思考"看得见 */
+.ai-dec-thinking {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--yz-card);
+  border: 1px solid var(--yz-line);
+  border-radius: 10px;
+  animation: ai-dec-in 0.28s ease;
+}
+
+.ai-dec-thinking-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--yz-seal);
+  margin-bottom: 12px;
+}
+
+.ai-dec-thinking-head .anticon {
+  animation: ai-dec-spin 1.1s linear infinite;
+}
+
+@keyframes ai-dec-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ai-dec-thinking-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-dec-thinking-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--yz-ink-3);
+  transition: color 0.25s;
+}
+
+.ai-dec-step-dot {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  border: 1px solid var(--yz-line);
+  border-radius: 50%;
+  transition: all 0.25s;
+}
+
+.ai-dec-thinking-steps li.done {
+  color: var(--yz-ink-2);
+}
+
+.ai-dec-thinking-steps li.done .ai-dec-step-dot {
+  color: var(--yz-card);
+  background: var(--yz-seal);
+  border-color: var(--yz-seal);
+}
+
+.ai-dec-thinking-steps li.active {
+  color: var(--yz-ink);
+  font-weight: 600;
+}
+
+.ai-dec-thinking-steps li.active .ai-dec-step-dot {
+  color: var(--yz-card);
+  background: var(--yz-seal);
+  border-color: var(--yz-seal);
+}
+
+.ai-dec-step-dots {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 2px;
+}
+
+.ai-dec-step-dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--yz-seal);
+  animation: ai-dec-bounce 1s ease-in-out infinite;
+}
+
+.ai-dec-step-dots i:nth-child(2) { animation-delay: 0.15s; }
+.ai-dec-step-dots i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes ai-dec-bounce {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* AI 返回结果卡 */
+.ai-dec-result {
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--yz-card);
+  border: 1px solid var(--yz-line);
+  border-radius: 10px;
+  animation: ai-dec-in 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ai-dec-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ai-dec-result-head {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--yz-ink);
+  margin-bottom: 12px;
+}
+
+.ai-dec-result-head .anticon {
+  color: var(--yz-seal);
+  margin-right: 6px;
+}
+
+/* 结果卡内的迷你预览：直接吃 AI 产出的主题变量，放大到浮窗尺度 */
+.ai-dec-preview {
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--yz-line);
+  margin-bottom: 12px;
+  font-family: var(--pf-font, inherit);
+}
+
+.ai-dec-prev-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  margin-bottom: 10px;
+  opacity: 0.85;
+}
+
+.ai-dec-prev-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* 迷你舞台：气泡在下、摆件按真实坐标浮在上，和页面上的观感一致 */
+.ai-dec-prev-stage {
+  position: relative;
+  min-height: 84px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.ai-dec-prev-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 6px 2px;
+}
+
+.ai-dec-prev-deco {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
+}
+
+.ai-dec-prev-unchanged {
+  font-size: 11px;
+  color: var(--yz-ink-3);
+  padding: 6px 8px;
+  border: 1px dashed var(--yz-line);
+  border-radius: 5px;
+  text-align: center;
+}
+
+.ai-dec-prev-a,
+.ai-dec-prev-u {
+  margin: 0;
+  padding: 7px 11px;
+  font-size: 12px;
+  border-radius: 7px;
+  max-width: 84%;
+}
+
+.ai-dec-prev-a { align-self: flex-start; }
+.ai-dec-prev-u { align-self: flex-end; }
+
+.ai-dec-prev-swatches {
+  display: flex;
+  gap: 6px;
+}
+
+.ai-dec-prev-swatches i {
+  flex: 1;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.ai-dec-result-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.ai-dec-result-foot .ant-btn {
+  height: 34px;
+  padding: 0 18px;
+}
+
+.ai-dec-result-foot .ant-btn-primary {
+  background: var(--yz-seal);
+  border-color: var(--yz-seal);
+}
+
+.ai-dec-result-foot .ant-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.ai-dec-result-meta {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--yz-ink-3);
+  text-align: right;
+  word-break: break-all;
+}
+
+.ai-dec-deco-note {
+  margin: 8px 0;
+  padding: 7px 10px;
+  border: 1px dashed var(--yz-seal, #b0563a);
+  border-radius: 8px;
+  background: var(--yz-brand-soft, #f7ede7);
+  color: var(--yz-ink-2, #5b5248);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
